@@ -117,6 +117,16 @@ $`x \sample F` and publishes $`x \cdot g`; a receive multiplies the incoming
 public value by the held scalar.
 :::
 
+The `(lean := …)` link above renders the *signature* (and, for a structure, its fields).
+A `lean` block instead runs real commands and surfaces their results through the *LSP*,
+exactly as in an editor — _hover_ the command to read the result. `#print ddhCKA` reveals
+the full definition — signature and body — on hover, always in sync with the live
+environment, with no duplicated source and no `-- ANCHOR` comments:
+
+```lean "print_ddh_cka"
+#print ddhCKA
+```
+
 # Correctness
 
 Both parties always derive the same epoch key, so the protocol is _perfectly_
