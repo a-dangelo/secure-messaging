@@ -10,6 +10,7 @@ import VersoBlueprint.Commands.Summary
 import SMDocs.TexStub
 import SMDocs.CkaFromDdh
 import SMDocs.CkaDiagrams
+import SMDocs.ShowingCode
 
 /-!
 # Blueprint root
@@ -48,6 +49,9 @@ example page; follow a link to open it:
   `ddhCKA.correctness`): hover any name to read its type off the live library, and renaming
   a referenced declaration *fails the build* rather than letting the prose drift. Includes
   an `@[bib]` bibliography with inline citations.
+- *Showing source code* — {ref "showing_code"}[Showing source code]. Two ways to display a
+  definition's actual body, compared side by side: a lightweight by-name source block vs.
+  syntax-highlighted source with LSP hover.
 - *Cryptographic diagrams* — {ref "cka_diagrams"}[CKA Protocol Flow and Security Game].
   A two-party message-sequence chart and a security-game pseudocode block, built from KaTeX
   plus a small custom HTML `block_extension` — no external diagram tooling.
@@ -65,6 +69,8 @@ The example pages follow.
 {include 1 SMDocs.CkaFromDdh}
 
 {include 1 SMDocs.CkaDiagrams}
+
+{include 1 SMDocs.ShowingCode}
 
 {blueprint_graph}
 
