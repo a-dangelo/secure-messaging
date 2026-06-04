@@ -95,6 +95,7 @@ inductive CKAState (F G : Type) where
   | recvReady : F → CKAState F G
   deriving DecidableEq, Fintype, Repr
 
+-- ANCHOR: send
 /-- `send(h : G)`: `x ← $ᵗ F`; `key := x • h`, `msg := x • gen`, `st' := x`. -/
 def send (gen : G) (st : CKAState F G) : ProbComp (Option (G × G × CKAState F G)) :=
   match st with
@@ -105,6 +106,7 @@ def send (gen : G) (st : CKAState F G) : ProbComp (Option (G × G × CKAState F 
     let st' : CKAState F G := .recvReady x
     return some (key, msg, st')
   | .recvReady _ => return none
+-- ANCHOR_END: send
 
 /-- `send_rleak(h : G)`: as `send`, additionally leaking the sampled scalar `x`. -/
 def send_rleak (gen : G) (st : CKAState F G) :

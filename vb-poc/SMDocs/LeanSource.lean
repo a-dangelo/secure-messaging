@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 import VersoManual
 import Lean
-import SMDocs.Examples.AnchorDemo
 import SecureMessaging.CKA.FromDDH.Construction
 
 /-!
@@ -71,10 +70,10 @@ def sourceBlockFor (name : Name) : DocElabM (TSyntax `term) := do
 end SMDocs.LeanSource
 
 open SMDocs.LeanSource in
-/-- `:::leanSourceRatchet` — show the demo `ratchet` declaration's source by name. -/
+/-- `:::leanSourceSend` — show the real `send` algorithm's source by name. -/
 @[directive]
-def leanSourceRatchet : DirectiveExpanderOf Unit
-  | (), _contents => do sourceBlockFor `SMDocs.AnchorDemo.ratchet
+def leanSourceSend : DirectiveExpanderOf Unit
+  | (), _contents => do sourceBlockFor `send
 
 open SMDocs.LeanSource in
 /-- `:::leanSourceDdhCka` — show the real `ddhCKA` construction's source by name. -/
