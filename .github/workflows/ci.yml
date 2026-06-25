@@ -59,17 +59,6 @@ jobs:
               - 'lake-manifest.json'
               - 'scripts/**'
 
-      - name: Cache Lake build products
-        id: lake-build-cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            .lake/build
-          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', '**/*.lean') }}
-          restore-keys: |
-            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
-            lake-build-${{ runner.os }}-
-
       - name: Restore Lake dependency builds
         id: lake-deps-cache
         uses: actions/cache/restore@v4
@@ -86,6 +75,9 @@ jobs:
           auto-config: "false"
           build: "true"
           lint: "true"
+          # Do not cache the whole .lake tree. Verso docs can create multi-GB
+          # .olean files, so whole-build caches are more likely to thrash than help.
+          use-github-cache: "false"
           use-mathlib-cache: "true"
 
       - name: Save Lake dependency builds
@@ -171,6 +163,15 @@ jobs:
             test -f "_out/site/html-multi/$chapter/Dependency-Graph/index.html"
             test -f "_out/site/html-multi/$chapter/Blueprint-Summary/index.html"
           done
+
+      - name: Report Lake build footprint
+        if: always() && (steps.changes.outputs.docs == 'true' || github.event_name == 'workflow_dispatch')
+        run: |
+          echo "Top-level Lake sizes:"
+          du -sh .lake .lake/build .lake/packages 2>/dev/null || true
+          echo
+          echo "Largest Lean build products:"
+          du -ah .lake/build/lib/lean 2>/dev/null | sort -hr | head -40 || true
 
       - name: Upload Pages artifact
         if: steps.changes.outputs.docs == 'true' || github.event_name == 'workflow_dispatch'
